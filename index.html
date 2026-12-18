@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-2 in your browser</title>
+<style>
+  :root { --bg: #000; --ink: #f3f3f1; --muted: #8d8d88; --rule: rgba(255,255,255,.14); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  h1 { font-size: 40px; line-height: 1.05; margin: 0 0 12px; letter-spacing: -.02em; }
+  .muted, dt { color: var(--muted); } .mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  textarea { width: 100%; box-sizing: border-box; background: transparent; color: var(--ink); border: 1px solid var(--rule); padding: 12px; font: inherit; }
+  .demo-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
+  button { background: var(--ink); color: var(--bg); border: 0; padding: 10px 18px; font: 500 14px ui-monospace, monospace; cursor: pointer; }
+  button:disabled { opacity: .4; }
+  .demo-out { min-height: 4.5em; padding: 12px 0; border-top: 1px solid var(--rule); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .demo-out .p { color: var(--muted); }
+  dl { display: grid; grid-template-columns: max-content 1fr; margin: 0; border-top: 1px solid var(--rule); }
+  dt, dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--rule); } dt { padding-right: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GPT-2 in your browser</h1>
+  <p class="muted">GPT-2 small on your own GPU, in this tab, with WebGPU.</p>
+  <textarea id="prompt" rows="3" placeholder="Type a prompt"></textarea>
+  <div class="demo-row"><button id="run" type="button">Load model</button><span id="status" class="mono muted"></span></div>
+  <div id="out" class="demo-out"></div>
+  <dl class="mono">
+    <dt>First token</dt><dd id="s-pre">&mdash;</dd>
+    <dt>Decode tok/s</dt><dd id="s-dec">&mdash;</dd>
+    <dt>GPU</dt><dd id="s-gpu">&mdash;</dd>
+  </dl>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
