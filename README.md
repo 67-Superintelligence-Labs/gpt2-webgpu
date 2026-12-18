@@ -42,3 +42,7 @@ python3 tools/ref.py model.safetensors int4 <comma-separated token ids> <n>
 | `tools/convert.py` | Converts the Hugging Face checkpoint to packed int4/int8 shards |
 | `tools/ref.py` | NumPy reference model |
 | `vocab.json`, `merges.txt` | GPT-2's tokenizer files, from OpenAI's GPT-2 release (MIT) |
+
+## License
+
+MIT, see `LICENSE`. GPT-2 and its tokenizer files are from OpenAI's GPT-2 release, also MIT.
